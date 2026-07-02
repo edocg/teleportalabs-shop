@@ -9,10 +9,15 @@ import { APP_GUARD } from '@nestjs/core';
 
 @Module({
   imports: [
+   ConfigModule.forRoot({
+      isGlobal: true,
+      ignoreEnvFile: true, // Docker ya inyecta las variables
+    }),
+
     ServeStaticModule.forRoot({ 
       rootPath: join(__dirname,'..','public'), 
     }), 
-    ConfigModule.forRoot(),
+   
     ThrottlerModule.forRoot([
       {
         ttl: 60000, // ventana de 60 segundos
