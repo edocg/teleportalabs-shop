@@ -11,7 +11,7 @@ import { APP_GUARD } from '@nestjs/core';
   imports: [
    ConfigModule.forRoot({
       isGlobal: true,
-      ignoreEnvFile: true, // Docker ya inyecta las variables
+      ignoreEnvFile: false, // Docker ya inyecta las variables
     }),
 
     ServeStaticModule.forRoot({ 
@@ -30,7 +30,7 @@ import { APP_GUARD } from '@nestjs/core';
       port: +(process.env.DB_PORT||5432),
       database: process.env.DB_NAME,
       username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
+      password: String(process.env.DB_PASSWORD||''),
       autoLoadEntities: true,
       synchronize: process.env.NODE_ENV !== 'production',  //No en producción.
     }),
